@@ -116,7 +116,12 @@ export default function RegionalParticipation({ institutionType, region }) {
               <div role="group" aria-label="Filter rankings by institution type" className="inline-flex shrink-0 items-center rounded-full border border-slate-200/80 bg-slate-50 p-0.5">
                 {[["", "All"], ["SUC", "SUC"], ["LUC", "LUC"]].map(([value, label]) => <button key={label} type="button" aria-pressed={rankingInstitutionType === value} onClick={() => setRankingInstitutionType(value)} className={`rounded-full px-3 py-1 text-[11px] font-semibold leading-5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 ${rankingInstitutionType === value ? "bg-blue-600 text-white shadow-sm" : "text-slate-500 hover:bg-slate-200/60 hover:text-slate-800"}`}>{label}</button>)}
               </div>
-              <p role="status" className="text-[11px] text-slate-500">{visibleRegions.length} of {rankedRegions.length} {showInstitutions ? "institutions" : "regions"} match the filter</p>
+              <p role="status" className="text-[11px] text-slate-500">
+                <strong className="block text-sm text-slate-900">
+                  Total Reported {exploring === "facilities" ? "Facilities" : "Programs"}: {visibleRegions.reduce((total, item) => total + item.count, 0).toLocaleString()}
+                </strong>
+                {visibleRegions.length} of {rankedRegions.length} {showInstitutions ? "institutions" : "regions"} match the filter
+              </p>
             </div>
           </div>
           <div className="min-h-0 overflow-y-auto p-3 sm:p-4">
