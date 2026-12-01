@@ -126,18 +126,9 @@ export default function RegionalParticipation({ institutionType, region }) {
           </div>
           <div className="min-h-0 overflow-y-auto p-3 sm:p-4">
             <ul>
-              {rankGroups.map(items => <li key={`${items[0].rank}:${items[0].name}:${regionSearch}`}>
-                <RankingRow item={items[0]} showInstitutions={showInstitutions} category={exploring} />
-                {items.length > 1 && <details className="group mb-3">
-                  <summary className="ml-14 w-fit cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50 focus-visible:outline-blue-600">
-                    <span className="group-open:hidden">See more ({items.length - 1} more tied at #{items[0].rank})</span>
-                    <span className="hidden group-open:inline">See less</span>
-                  </summary>
-                  <ul className="rounded-xl bg-slate-50">
-                    {items.slice(1).map(item => <li key={`${item.type}:${item.name}`}><RankingRow item={item} showInstitutions={showInstitutions} category={exploring} showRank={false} /></li>)}
-                  </ul>
-                </details>}
-              </li>)}
+              {rankGroups.map(items => items.map((item, index) => <li key={`${item.type}:${item.name}`}>
+                <RankingRow item={item} showInstitutions={showInstitutions} category={exploring} showRank={index === 0} />
+              </li>))}
             </ul>
             {!visibleRegions.length && <p className="p-6 text-center text-sm text-slate-500">No {showInstitutions ? "institutions" : "regions"} match your search.</p>}
           </div>
